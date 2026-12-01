@@ -1,0 +1,106 @@
+:root{
+  --noche:#070d12;
+  --acero:#0f1c24;
+  --cian:#3fe0f0;
+  --cian-suave:#1b7f8c;
+  --hielo:#d5dde1;
+  --alerta:#e0a82e;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--noche);
+  color:var(--hielo);
+  font-family:'Barlow',system-ui,sans-serif;
+  font-size:1.1rem;
+  line-height:1.65;
+}
+h1,h2,h3,.navbar-brand{
+  font-family:'Chakra Petch',sans-serif;
+  font-weight:700;
+  font-style:italic;
+  letter-spacing:.01em;
+}
+a{color:var(--cian)}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--cian);outline-offset:3px}
+
+/* Barra de persecución: Zorba (rojo) alcanza al jugador (cian) a medida que bajás */
+#persecucion{
+  position:fixed;top:0;left:0;height:4px;width:0;z-index:2000;
+  background:linear-gradient(90deg,var(--cian),var(--cian) 85%,var(--alerta));
+  box-shadow:0 0 12px var(--cian);
+}
+
+.navbar{
+  background:rgba(7,13,18,.92);
+  border-bottom:1px solid var(--cian-suave);
+  backdrop-filter:blur(6px);
+}
+.navbar-brand{color:var(--cian)!important}
+.nav-link{color:var(--hielo)!important}
+.nav-link:hover,.nav-link.active{color:var(--cian)!important}
+.navbar-toggler{border-color:var(--cian-suave)}
+.navbar-toggler-icon{filter:invert(1)}
+
+.hero img{
+  display:block;width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(#000 78%,transparent);
+          mask-image:linear-gradient(#000 78%,transparent);
+}
+.hero-cta{margin-top:-4rem;position:relative;text-align:center;padding-bottom:3rem}
+.hero-cta p{max-width:36rem;margin:0 auto 1.5rem}
+
+.btn-jugar{
+  background:var(--cian);color:var(--noche);border:0;
+  font-family:'Chakra Petch',sans-serif;font-weight:700;font-style:italic;
+  padding:.8rem 2.2rem;font-size:1.25rem;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+  transition:box-shadow .2s,transform .2s;
+}
+.btn-jugar:hover{background:#fff;color:var(--noche);transform:translateY(-2px);box-shadow:0 0 24px var(--cian)}
+
+section{padding:3.5rem 0}
+.panel{
+  background:var(--acero);
+  border-left:4px solid var(--cian);
+  padding:1.5rem 1.75rem;
+  height:100%;
+}
+.panel.zorba{border-left-color:var(--alerta)}
+.panel h3{color:#fff;font-size:1.3rem}
+.titulo-pagina{padding:4rem 0 1rem}
+.titulo-pagina h1{font-size:clamp(2.2rem,6vw,3.6rem);color:#fff}
+.titulo-pagina p{max-width:38rem}
+
+/* Línea de producción */
+.etapas{list-style:none;padding:0;margin:0;border-left:2px solid var(--cian-suave)}
+.etapas li{position:relative;padding:0 0 2rem 2rem}
+.etapas li::before{
+  content:"";position:absolute;left:-9px;top:.45rem;width:16px;height:16px;
+  background:var(--noche);border:3px solid var(--cian);border-radius:50%;
+}
+.etapas li:last-child::before{border-color:var(--alerta)}
+.etapas h3{font-size:1.25rem;color:#fff;margin-bottom:.25rem}
+
+/* Equipo */
+.integrante{background:var(--acero);padding:2rem;height:100%;text-align:center;border-top:4px solid var(--cian)}
+.avatar{
+  width:130px;height:130px;margin:0 auto 1.25rem;border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,var(--cian-suave),var(--noche));
+  border:3px solid var(--cian);display:grid;place-items:center;
+  font-family:'Chakra Petch',sans-serif;font-weight:700;font-style:italic;font-size:2.6rem;color:#fff;
+}
+.integrante h3{color:#fff}
+
+footer{border-top:1px solid var(--cian-suave);padding:2rem 0;color:#8fa1a9;font-size:.95rem}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn-jugar{transition:none}
+}
+
+/* Juego y aventura incrustados */
+.marco-p5{display:block;margin:2rem auto 0;border:3px solid var(--cian);width:100%;max-width:800px}
+.marco-juego{aspect-ratio:800/400}
+.marco-aventura{aspect-ratio:800/450;margin-top:1.5rem}
+.hero .hero-cta{margin-top:1.5rem}
